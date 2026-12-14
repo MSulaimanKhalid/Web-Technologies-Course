@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Supplied by the route. -->
+  <title><%= title %></title>
+
+  <!-- Shared dependencies. -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe"
+    crossorigin="anonymous"
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Shared styles first, then the current page's styles. -->
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="<%= pageCss %>">
+</head>
+
+<body>
+  <!-- Shared login drawer. -->
+  <dialog
+    id="loginDrawer"
+    class="drawer drawer-top"
+    aria-labelledby="loginDrawerHeading"
+  >
+    <h2 id="loginDrawerHeading">LOG IN TO YOUR ACCOUNT</h2>
+
+    <input
+      type="email"
+      id="loginEmailInput"
+      placeholder="Enter Your Email"
+      aria-label="Email address"
+    >
+
+    <input
+      type="password"
+      id="loginPasswordInput"
+      placeholder="Enter Your Password"
+      aria-label="Password"
+    >
+
+    <button id="loginSubmitButton" type="button">LOG IN</button>
+
+    <p>
+      <a href="#">Forgot Password?</a> /
+      <a href="#">Create Account</a>
+    </p>
+  </dialog>
+
+  <!-- Shared newsletter drawer. -->
+  <dialog
+    id="newsLetterDrawer"
+    class="drawer drawer-top"
+    aria-labelledby="newsLetterDrawerHeading"
+  >
+    <h2 id="newsLetterDrawerHeading">THE LIST</h2>
+
+    <p>
+      Email list subscribers get early notice on offers and new releases,
+      including Quarterly Editions.
+    </p>
+
+    <input
+      type="email"
+      id="newsletterInput2"
+      placeholder="Your Email Address"
+      aria-label="Newsletter email address"
+    >
+
+    <button id="newsletterEnrollmentButton2" type="button">
+      <img src="/images/right-arrow-white.svg" alt="Subscribe">
+    </button>
+
+    <p id="newsLetterDrawerSlogan">
+      WE'LL NEVER SHARE YOUR DATA, AND WE DO NOT EMAIL OFTEN.
+    </p>
+  </dialog>
+
+  <!-- Shared navigation drawer. -->
+  <dialog id="drawer" class="drawer drawer-end" aria-label="Navigation">
+    <button
+      id="loginBtn"
+      type="button"
+      data-bs-toggle="drawer"
+      data-bs-target="#loginDrawer"
+      aria-controls="loginDrawer"
+    >
+      Log In
+    </button>
+
+    <button id="signupBtn" type="button">Sign Up</button>
+
+    <nav>
+      <button type="button">PRODUCTS</button>
+      <button type="button">LIMITED EDITIONS</button>
+      <button type="button">DISPATCHES</button>
+      <button type="button">OUR STORY</button>
+      <button type="button">FILMS</button>
+      <button type="button">RETAIL LOCATIONS</button>
+      <button type="button">CUSTOMIZATION</button>
+      <button type="button">WHOLESALE</button>
+      <button type="button">AFFILIATES</button>
+      <button type="button">FAQ</button>
+      <button type="button">CONTACT</button>
+    </nav>
+
+    <button
+      id="newsletterBtn"
+      type="button"
+      data-bs-toggle="drawer"
+      data-bs-target="#newsLetterDrawer"
+      aria-controls="newsLetterDrawer"
+    >
+      <img src="/images/newsletter-white.svg" alt="Newsletter">
+    </button>
+  </dialog>
+
+  <header>
+    <a id="cartBtn" href="/cart">
+      <img src="/images/cart.svg" alt="Cart">
+      <span id="cartCount" aria-live="polite" aria-atomic="true">0</span>
+    </a>
+
+    <a id="logo" href="/">
+      <img src="/images/field-notes-logo.svg" alt="Field Notes home">
+    </a>
+
+    <button
+      id="drawerBtn"
+      type="button"
+      data-bs-toggle="drawer"
+      data-bs-target="#drawer"
+      aria-controls="drawer"
+    >
+      <img src="/images/hamburger.svg" alt="Open navigation">
+    </button>
+  </header>
+
+  <!-- Existing account screen, shared and hidden until implemented. -->
+  <article id="createAccountScreen">
+    <h2>CREATE AN ACCOUNT</h2>
+
+    <p>
+      Creating an account allows you to checkout quickly, save addresses,
+      and keep track of your orders.
+    </p>
+
+    <h3>ENTER YOUR DETAILS</h3>
+
+    <label for="firstNameInput">First Name</label>
+    <input
+      type="text"
+      id="firstNameInput"
+      placeholder="Enter your first name"
+    >
+
+    <label for="lastNameInput">Last Name</label>
+    <input
+      type="text"
+      id="lastNameInput"
+      placeholder="Enter your last name"
+    >
+
+    <label for="emailInputCreateAccount">Email</label>
+    <input
+      type="email"
+      id="emailInputCreateAccount"
+      placeholder="memo@fieldnotesbrand.com"
+    >
+
+    <label for="passwordInputCreateAccount">Password</label>
+    <input
+      type="password"
+      id="passwordInputCreateAccount"
+      placeholder="Create a password"
+    >
+
+    <button id="createAccountSubmitButton" type="button">
+      CREATE ACCOUNT
+    </button>
+  </article>
+
+  <!-- The rendered index.ejs or product.ejs goes here. -->
+  <main>
+    <%- body %>
+  </main>
+
+  <footer>
+    <section id="logoSection">
+      <a id="footerLogo" href="/">
+        <img src="/images/field-notes-logo.svg" alt="Field Notes home">
+      </a>
+
+      <p>
+        "I'm not writing it down to remember it later,
+        I'm writing it down to remember it now."
+      </p>
+    </section>
+
+    <section id="linksSection">
+      <section id="navSection">
+        <div id="navSectionDiv1">
+          <ul>
+            <li><a href="/">PRODUCTS</a></li>
+            <li><a>LIMITED EDITIONS</a></li>
+            <li><a>DISPATCHES</a></li>
+            <li><a>OUR STORY</a></li>
+          </ul>
+        </div>
+
+        <div id="navSectionDiv2">
+          <ul>
+            <li><a>FILMS</a></li>
+            <li><a>RETAIL LOCATIONS</a></li>
+            <li><a>CUSTOMIZATION</a></li>
+            <li><a>WHOLESALE</a></li>
+          </ul>
+        </div>
+
+        <div id="navSectionDiv3">
+          <ul>
+            <li><a>AFFILIATES</a></li>
+            <li><a>FAQ</a></li>
+            <li><a>CONTACT</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="shopCategoriesSection">
+        <p>SHOP</p>
+
+        <div id="shopCategoriesSectionDiv1">
+          <ul>
+            <li><a href="/">FULL PRODUCT LINE</a></li>
+            <li><a>COVERS &amp; STORAGE</a></li>
+          </ul>
+        </div>
+
+        <div id="shopCategoriesSectionDiv2">
+          <ul>
+            <li><a>MEMO BOOKS</a></li>
+            <li><a>PLANNERS</a></li>
+          </ul>
+        </div>
+
+        <div id="shopCategoriesSectionDiv3">
+          <ul>
+            <li><a>PENS &amp; PENCILS</a></li>
+            <li><a>PRESS SHEETS</a></li>
+          </ul>
+        </div>
+      </section>
+    </section>
+
+    <section id="newsletterSection">
+      <p>THE LIST</p>
+
+      <p>
+        Email list subscribers get early notice on offers and new releases,
+        including Quarterly Editions.
+      </p>
+
+      <input
+        type="email"
+        id="newsletterInput1"
+        placeholder="Your Email Address"
+        aria-label="Newsletter email address"
+      >
+
+      <button id="newsletterEnrollmentButton1" type="button">
+        <img src="/images/arrow-right.svg" alt="Subscribe">
+      </button>
+    </section>
+  </footer>
+
+  <!-- Bootstrap is required on both pages for drawers and comboboxes. -->
+  <script
+    type="module"
+    src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- All pages share the same cart count. -->
+  <script src="/js/cart.js" defer></script>
+
+  <!-- Load only the scripts supplied by this page's route. -->
+  <% for (const script of pageScripts) { %>
+    <script src="<%= script %>" defer></script>
+  <% } %>
+</body>
+</html>

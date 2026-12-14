@@ -1,0 +1,223 @@
+/* Shared variables and basic layout. */
+:root {
+  --accent-color: hsl(193, 70%, 45%);
+  --light-gray: #949494;
+  --drawer-background-color: #2f2c2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: "Jost", sans-serif;
+}
+
+main {
+  margin-top: 8vh;
+  min-height: 100vh;
+}
+
+button {
+  border: none;
+  background: none;
+  padding: 10px;
+}
+
+img {
+  max-width: 100%;
+}
+
+#createAccountScreen {
+  display: none;
+}
+
+/* Shared fixed header. */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8vh;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #000;
+  background: linear-gradient(to bottom, #fff, #f5f3f3);
+  z-index: 100;
+}
+
+/* Shared drawers. */
+#drawer,
+#loginDrawer,
+#newsLetterDrawer {
+  background-color: var(--drawer-background-color);
+}
+
+#drawer button {
+  color: #fff;
+  font-weight: bold;
+}
+
+#drawer #loginBtn,
+#drawer #signupBtn {
+  display: inline-block;
+}
+
+#drawer nav button {
+  display: block;
+}
+
+#loginDrawer,
+#newsLetterDrawer {
+  color: #fff;
+}
+
+#loginDrawer input {
+  margin: 2vw;
+  margin-bottom: 1vh;
+  background: none;
+  border: none;
+  color: #fff;
+}
+
+#loginDrawer p {
+  text-align: center;
+}
+
+#loginDrawer button,
+#loginDrawer a {
+  color: #fff;
+}
+
+#loginDrawer h2 {
+  margin-top: 1vh;
+  text-align: center;
+}
+
+#newsLetterDrawer h2,
+#newsLetterDrawerSlogan {
+  margin-top: 2vh;
+  text-align: center;
+}
+
+#newsLetterDrawer p {
+  padding-left: 2vw;
+}
+
+#newsLetterDrawer input {
+  background: none;
+  border: none;
+  padding-left: 2vw;
+  color: #fff;
+}
+
+/* Shared footer. */
+footer {
+  background-color: #d2bd68;
+  background-image: url("/images/backgroundPaperImage.png");
+  font-weight: 510;
+  padding: 1vw;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+}
+
+footer ul {
+  list-style-type: none;
+}
+
+#navSection div,
+#shopCategoriesSection div {
+  display: inline-block;
+  text-align: start;
+}
+
+footer > section {
+  grid-column: span 1;
+  grid-row: span 1;
+  min-width: 0;
+}
+
+#logoSection {
+  width: 70%;
+  text-align: center;
+}
+
+#newsletterInput1 {
+  border: none;
+  background: none;
+  max-width: 100%;
+}
+
+#newsletterInput1::placeholder {
+  color: #000;
+}
+
+footer a {
+  color: black;
+  text-decoration: none;
+}
+
+/* Same footer layout on every page. */
+@media (min-width: 679px) {
+  footer {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  footer #logoSection {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1200px) {
+  footer {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 1fr;
+  }
+
+  footer #linksSection {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  footer #logoSection {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  footer #newsletterSection {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+/* Shared header cart link and quantity badge. */
+#cartBtn {
+  position: relative;
+  display: inline-flex;
+  padding: 10px;
+  text-decoration: none;
+}
+
+#cartCount {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  min-width: 21px;
+  padding: 2px 5px;
+  border-radius: 20px;
+  background: var(--accent-color);
+  color: #102329;
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 700;
+  text-align: center;
+}

@@ -1,0 +1,147 @@
+/* Cart only. The shared header, footer and drawers use common.css. */
+#cartPage {
+  width: min(1120px, 92%);
+  margin: 36px auto 64px;
+  color: #2f2c2b;
+}
+
+#cartPage h1 {
+  margin: 18px 0 24px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+}
+
+#cartPage h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+#cartContent {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+
+#cartContent[hidden],
+#emptyCart[hidden] {
+  display: none;
+}
+#cartStatus:empty {
+  display: none;
+}
+#cartStatus {
+  font-weight: 500;
+}
+.backLink,
+.removeItem {
+  color: #39332f;
+  text-decoration: underline;
+}
+.removeItem {
+  padding: 6px 0;
+}
+#cartPage button {
+  cursor: pointer;
+}
+
+.cartRow {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid #ccc;
+}
+
+.itemImage {
+  width: 100%;
+}
+.itemInfo p {
+  margin: 0;
+}
+.itemInfo {
+  overflow-wrap: anywhere;
+}
+.unitPrice {
+  color: #675d56;
+}
+.itemQty {
+  display: grid;
+  gap: 4px;
+}
+.subtotal {
+  justify-self: end;
+}
+.cartSummary {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-top: 2px solid currentColor;
+  font-size: 1.25rem;
+}
+
+#checkoutForm {
+  padding: clamp(16px, 3vw, 28px);
+  background: #f7f5ef;
+  border: 1px solid #dedbd2;
+}
+
+#checkoutForm h2 {
+  font-size: 1.5rem;
+}
+#checkoutForm label {
+  display: block;
+  margin: 14px 0 4px;
+  font-weight: 500;
+}
+#cartPage input,
+#cartPage textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  font: inherit;
+  border: 1px solid var(--light-gray);
+  background: white;
+  border-radius: 2px;
+  scroll-margin-top: 12vh;
+}
+
+#checkoutForm small {
+  display: block;
+  color: #982c13;
+}
+#checkoutForm [aria-invalid="true"] {
+  border-color: #982c13;
+}
+#checkoutForm button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  background: #2f2c2b;
+  color: white;
+  font-weight: 700;
+}
+
+#checkoutForm p {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+}
+#cartPage :focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+@media (min-width: 679px) {
+  .cartRow {
+    grid-template-columns: 110px minmax(0, 1fr) 78px auto;
+  }
+}
+
+@media (min-width: 1050px) {
+  #cartContent {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 48px;
+  }
+}

@@ -1,0 +1,362 @@
+/* Featured products. */
+#featuredItems {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-rows: minmax(30vh, auto);
+}
+
+.featuredCard {
+  min-height: 30vh;
+  padding: 4vw 2vw;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2vw;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: white;
+  text-align: center;
+}
+
+.featuredTitle,
+.featuredDescription {
+  margin: 0;
+}
+
+.featuredTitle {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.featuredDescription {
+  max-width: 30%;
+  font-size: 1.25rem;
+}
+
+.featuredButton {
+  padding: 1vw;
+  border: 2px solid white;
+  background: transparent;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Product listing. */
+#productsList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3vh 2vw;
+  padding: 3vh 1vw;
+}
+
+.productCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1vw;
+
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+  background-color: white;
+}
+
+.productImage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.productTitle {
+  margin: 0.5vh 0 0;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #303030;
+}
+
+.productPrice {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #a83b12;
+}
+
+/* Filter controls: mobile layout. */
+#productsFilter,
+#paperStylesFilter,
+#paperSizesFilter {
+  width: fit-content;
+}
+
+#productCatalog {
+  position: relative;
+  min-width: 0;
+}
+
+#filtersBar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  place-items: center;
+  margin: 0;
+  padding: 24px 16px;
+  gap: 12px;
+}
+
+#filtersBar > #searchInputDiv {
+  grid-column: 1 / -1;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  border: 2px solid var(--light-gray);
+}
+
+#searchInput {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  border: none;
+  background: none;
+  padding: 10px;
+}
+
+#searchInputDiv button {
+  flex: none;
+  border-left: 1px solid var(--light-gray);
+  cursor: pointer;
+}
+
+#filtersBar > button,
+#filtersBar > .categoryDropdown {
+  min-width: 0;
+  max-width: 100%;
+  justify-self: center;
+}
+
+/* Native inputs remain connected to their labels. */
+.category-control {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Closed menu options are removed from the keyboard tab order. */
+.category-radio {
+  display: none;
+}
+
+#categoryMenuToggle:checked ~ .category-radio {
+  display: block;
+}
+
+/* CSS-only category dropdown. */
+.categoryDropdown {
+  position: relative;
+}
+
+#categoryFilter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--light-gray);
+  border-radius: 4px;
+  background: white;
+  color: #303030;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+#categoryMenu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 208px;
+  max-width: calc(100vw - 32px);
+  padding: 8px;
+  background: white;
+  border: 1px solid var(--light-gray);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 15%);
+  z-index: 10;
+}
+
+#categoryMenuToggle:checked ~ #filtersBar #categoryMenu {
+  display: block;
+}
+
+#categoryMenuToggle:checked ~ #filtersBar .categoryCaret {
+  transform: rotate(180deg);
+}
+
+.categoryMenuTitle {
+  margin: 4px 8px 8px;
+  font-size: 0.85rem;
+}
+
+.categoryOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #303030;
+}
+
+.categoryOption::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.categoryOption:hover {
+  background: #edf5f7;
+}
+
+/* Highlight the selected category using H = 193. */
+#category-all:checked ~ #filtersBar label[for="category-all"],
+#category-notebooks:checked ~ #filtersBar label[for="category-notebooks"],
+#category-kits:checked ~ #filtersBar label[for="category-kits"],
+#category-pens:checked ~ #filtersBar label[for="category-pens"],
+#category-pencils:checked ~ #filtersBar label[for="category-pencils"] {
+  background: var(--accent-color);
+  color: #102329;
+  font-weight: 700;
+}
+
+#category-all:checked ~ #filtersBar label[for="category-all"]::before,
+#category-notebooks:checked
+  ~ #filtersBar
+  label[for="category-notebooks"]::before,
+#category-kits:checked ~ #filtersBar label[for="category-kits"]::before,
+#category-pens:checked ~ #filtersBar label[for="category-pens"]::before,
+#category-pencils:checked ~ #filtersBar label[for="category-pencils"]::before {
+  background: currentColor;
+  box-shadow: inset 0 0 0 3px var(--accent-color);
+}
+
+/* Show keyboard focus on the visible labels. */
+#category-all:focus-visible ~ #filtersBar label[for="category-all"],
+#category-notebooks:focus-visible ~ #filtersBar label[for="category-notebooks"],
+#category-kits:focus-visible ~ #filtersBar label[for="category-kits"],
+#category-pens:focus-visible ~ #filtersBar label[for="category-pens"],
+#category-pencils:focus-visible ~ #filtersBar label[for="category-pencils"] {
+  outline: 3px solid #102329;
+  outline-offset: 2px;
+}
+
+#categoryMenuToggle:focus-visible ~ #filtersBar #categoryFilter {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+/* Hide nonmatching cards without leaving grid gaps. */
+#category-notebooks:checked
+  ~ #productsList
+  .productCard:not([data-category="notebooks"]),
+#category-kits:checked ~ #productsList .productCard:not([data-category="kits"]),
+#category-pens:checked ~ #productsList .productCard:not([data-category="pens"]),
+#category-pencils:checked
+  ~ #productsList
+  .productCard:not([data-category="pencils"]) {
+  display: none;
+}
+
+/* Search visibility works alongside category visibility. */
+#productsList .productCard.search-hidden {
+  display: none;
+}
+
+#productsList[hidden],
+#noProductsMessage[hidden] {
+  display: none;
+}
+
+/* Sorting and empty results. */
+#sortBar {
+  padding: 0 16px 12px;
+  text-align: right;
+}
+
+#sortPriceButton {
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  background: white;
+  color: #303030;
+  cursor: pointer;
+}
+
+#sortPriceButton:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+#noProductsMessage {
+  padding: 40px 16px;
+  text-align: center;
+}
+
+.premiumLabel {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--accent-color);
+  color: #102329;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* BP = 679px: search row followed by four filter controls. */
+@media (min-width: 679px) {
+  #filtersBar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #productsList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Wide screens: search and filters share one row. */
+@media (min-width: 1200px) {
+  #filtersBar {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  #filtersBar > #searchInputDiv {
+    flex: 1;
+    max-width: 440px;
+  }
+
+  #filtersBar > button,
+  #filtersBar > .categoryDropdown {
+    flex: none;
+  }
+
+  #productsList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
