@@ -1,0 +1,96 @@
+<!-- Loading and error messages -->
+<p id="productStatus" role="status">Loading product...</p>
+
+<div id="productContent" hidden>
+  <!-- Cover image section -->
+  <section id="coverImage">
+    <img id="coverPhoto" alt="" />
+
+    <div class="coverText">
+      <p id="coverEdition"></p>
+      <h1 id="coverTitle"></h1>
+      <p class="coverSubtitle"></p>
+    </div>
+  </section>
+
+  <!-- Main product card -->
+  <article id="productCard">
+    <!-- Product images will be inserted here -->
+    <div id="productGallery"></div>
+
+    <!-- Product details -->
+    <div id="detailsColumn">
+      <section id="productDetails">
+        <p class="productEdition"></p>
+
+        <h2 id="productTitle"></h2>
+
+        <p class="productPacks"></p>
+
+        <hr />
+
+        <p class="productInfo"></p>
+
+        <p class="productPrice"></p>
+
+        <p id="stockStatus"></p>
+
+        <!-- Quantity and Add to Cart -->
+        <div class="purchaseControls">
+          <div class="quantityControl">
+            <label for="quantityInput">QTY</label>
+
+            <input
+              id="quantityInput"
+              name="quantity"
+              type="number"
+              min="1"
+              step="1"
+              value="1"
+            />
+          </div>
+
+          <button id="addToCartButton" type="button" disabled>
+            ADD TO CART
+          </button>
+        </div>
+
+        <p id="cartFeedback" role="status"></p>
+      </section>
+    </div>
+
+    <!-- Product description and specifications -->
+    <div id="productInformation">
+      <section id="description">
+        <!-- Description sections will be inserted here -->
+      </section>
+
+      <section id="specifications">
+        <h3>SPECIFICATIONS:</h3>
+
+        <ol id="specificationsList"></ol>
+      </section>
+    </div>
+  </article>
+</div>
+
+<!-- Template for product gallery images -->
+<template id="productImageTemplate">
+  <img class="galleryImage" alt="" />
+</template>
+
+<!-- Template for description sections -->
+<template id="descriptionTemplate">
+  <div class="descriptionPara">
+    <h3 class="descriptionHeading"></h3>
+
+    <p class="descriptionText"></p>
+
+    <img class="descriptionImage" alt="" loading="lazy" />
+  </div>
+</template>
+
+<!-- Template for specification points -->
+<template id="specificationTemplate">
+  <li></li>
+</template>

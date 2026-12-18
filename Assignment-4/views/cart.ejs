@@ -1,0 +1,78 @@
+<section id="cartPage">
+  <a href="/" class="backLink">← Continue shopping</a>
+  <h1>Your cart</h1>
+  <p id="cartStatus" role="status"></p>
+  <p id="emptyCart" hidden>Your cart is empty.</p>
+
+  <div id="cartContent" hidden>
+    <section aria-label="Cart items">
+      <div id="cartItems"></div>
+      <p class="cartSummary" aria-live="polite">
+        <span>Total</span>
+        <strong id="cartTotal"></strong>
+      </p>
+    </section>
+
+    <form id="checkoutForm" novalidate>
+      <h2>Checkout</h2>
+      <label for="fullName">Full name</label>
+      <input
+        id="fullName"
+        autocomplete="name"
+        aria-describedby="fullNameError"
+        required
+      />
+      <small id="fullNameError"></small>
+
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        autocomplete="email"
+        aria-describedby="emailError"
+        required
+      />
+      <small id="emailError"></small>
+
+      <label for="phone">Mobile number</label>
+      <input
+        id="phone"
+        type="tel"
+        placeholder="0300 1234567"
+        autocomplete="tel"
+        aria-describedby="phoneError"
+        required
+      />
+      <small id="phoneError"></small>
+
+      <label for="address">Delivery address</label>
+      <textarea
+        id="address"
+        rows="3"
+        autocomplete="street-address"
+        aria-describedby="addressError"
+        required
+      ></textarea>
+      <small id="addressError"></small>
+
+      <button type="submit">PLACE DEMO ORDER</button>
+      <p>Practice checkout only. No order or payment will be sent.</p>
+    </form>
+  </div>
+</section>
+
+<template id="cartItemTemplate">
+  <article class="cartRow">
+    <img class="itemImage" alt="" />
+    <div class="itemInfo">
+      <h2></h2>
+      <p class="unitPrice"></p>
+      <button class="removeItem" type="button">Remove</button>
+    </div>
+    <label class="itemQty"
+      >Qty
+      <input type="number" min="1" step="1" required />
+    </label>
+    <strong class="subtotal"></strong>
+  </article>
+</template>
