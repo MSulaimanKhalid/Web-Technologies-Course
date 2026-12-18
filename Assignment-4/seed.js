@@ -1,7 +1,7 @@
 require("dotenv").config();
 
 const mongoose = require("mongoose");
-const Product = require("./models/product");
+const Product = require("./models/Product");
 const products = require("./seedData/productsSeed.json");
 
 async function seedProducts() {
