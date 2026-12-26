@@ -4,10 +4,12 @@ const checkoutForm = document.getElementById("checkoutForm");
 const rules = {
   fullName: {
     pattern: /^[\p{L}\p{M}]+(?:[ .'’\-]+[\p{L}\p{M}]+)*$/u,
-    error: "Enter your name using letters, spaces, periods, apostrophes or hyphens.",
+    error:
+      "Enter your name using letters, spaces, periods, apostrophes or hyphens.",
   },
   email: {
-    pattern: /^[^\s@.]+(?:\.[^\s@.]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i,
+    pattern:
+      /^[^\s@.]+(?:\.[^\s@.]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i,
     error: "Enter an email such as name@example.com.",
   },
   phone: {
@@ -16,7 +18,8 @@ const rules = {
   },
   address: {
     pattern: /^(?=[\s\S]*\p{L})[\s\S]{8,}$/u,
-    error: "Enter a delivery address with at least 8 characters, including letters.",
+    error:
+      "Enter a delivery address with at least 8 characters, including letters.",
   },
 };
 
@@ -26,7 +29,9 @@ function validateField(field) {
   if (field.id === "phone") value = value.replace(/[ -]/g, "");
 
   const valid = rule.pattern.test(value) && field.validity.valid;
-  document.getElementById(field.id + "Error").textContent = valid ? "" : rule.error;
+  document.getElementById(field.id + "Error").textContent = valid
+    ? ""
+    : rule.error;
   field.setAttribute("aria-invalid", String(!valid));
   return valid;
 }
@@ -37,25 +42,115 @@ checkoutForm.addEventListener("input", function (event) {
   }
 });
 
-checkoutForm.addEventListener("submit", function (event) {
-  // Checkout is a demo: never send the form or save personal details.
+// Handle checkout form submission.
+checkoutForm.addEventListener("submit", async function (event) {
   event.preventDefault();
-  if (getCart().length === 0) return;
 
+  const checkoutError = document.getElementById("checkoutError");
+  const placeOrderButton = document.getElementById("placeOrderButton");
+
+  checkoutError.textContent = "";
+
+  // Check whether the user is logged in.
+  if (!placeOrderButton) {
+    checkoutError.textContent = "Please log in before placing an order.";
+    return;
+  }
+
+  // Prevent repeated submissions.
+  if (placeOrderButton.disabled) return;
+
+  // Retrieve the current cart.
+  const cart = getCart();
+
+  if (cart.length === 0) {
+    checkoutError.textContent = "Your cart is empty.";
+    return;
+  }
+
+  // Validate all checkout fields.
   let firstInvalid = null;
+
   for (const id of Object.keys(rules)) {
     const field = document.getElementById(id);
-    if (!validateField(field) && !firstInvalid) firstInvalid = field;
+
+    if (!validateField(field) && !firstInvalid) {
+      firstInvalid = field;
+    }
   }
+
+  // Focus on the first invalid field.
   if (firstInvalid) {
     firstInvalid.focus();
     return;
   }
 
-  const total = document.getElementById("cartTotal").textContent;
-  saveCart([]);
-  checkoutForm.reset();
-  renderCart();
-  cartStatus.textContent = "Demo checkout complete. Total: " + total + ". No payment was taken.";
-  cartStatus.scrollIntoView({ block: "center" });
+  // Retrieve delivery information.
+  const fullName = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const address = document.getElementById("address").value.trim();
+
+  // Send only product IDs and quantities.
+  const items = cart.map(function (item) {
+    return {
+      productId: item.productId,
+      quantity: item.quantity,
+    };
+  });
+
+  try {
+    // Disable the button while placing the order.
+    placeOrderButton.disabled = true;
+    placeOrderButton.textContent = "PLACING ORDER...";
+
+    // Send the order to the Express server.
+    const response = await fetch("/api/orders", {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+      },
+
+      body: JSON.stringify({
+        fullName: fullName,
+        email: email,
+        phone: phone,
+        address: address,
+        items: items,
+      }),
+    });
+
+    const data = await response.json();
+
+    // Handle unsuccessful order placement.
+    if (!response.ok) {
+      checkoutError.textContent = data.message;
+      return;
+    }
+
+    // Clear the cart only after successful order placement.
+    saveCart([]);
+
+    // Clear the checkout form.
+    checkoutForm.reset();
+
+    // Refresh the cart page.
+    renderCart();
+
+    // Display order confirmation.
+    cartStatus.textContent =
+      "Order placed successfully! Order ID: " +
+      data.orderId +
+      " | Total: " +
+      formatPrice(data.total);
+
+    cartStatus.scrollIntoView({ block: "center" });
+  } catch (error) {
+    checkoutError.textContent =
+      "Could not confirm the order. Please check before retrying.";
+  } finally {
+    placeOrderButton.disabled = false;
+    placeOrderButton.textContent = "PLACE ORDER";
+  }
 });

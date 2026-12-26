@@ -55,8 +55,28 @@
       ></textarea>
       <small id="addressError"></small>
 
-      <button type="submit">PLACE DEMO ORDER</button>
-      <p>Practice checkout only. No order or payment will be sent.</p>
+     <!-- Allow checkout only for authenticated users. -->
+<% if (currentUser) { %>
+
+  <button type="submit" id="placeOrderButton">
+    PLACE ORDER
+  </button>
+
+<% } else { %>
+
+  <button
+    type="button"
+    id="checkoutLoginButton"
+    data-bs-toggle="drawer"
+    data-bs-target="#loginDrawer"
+    aria-controls="loginDrawer"
+  >
+    LOG IN TO CHECKOUT
+  </button>
+
+<% } %>
+
+<p id="checkoutError" role="alert"></p>
     </form>
   </div>
 </section>
