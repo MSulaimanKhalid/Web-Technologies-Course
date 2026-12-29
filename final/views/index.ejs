@@ -259,11 +259,18 @@
   <% } else { %>
     <section id="productsList" aria-label="Products">
       <% for (const product of products) { %>
-        <a class="productCard" href="/products/<%= product._id %>" data-category="<%= product.category %>">
+        <article class="productCard" data-category="<%= product.category %>">
+          <a class="productLink" href="/products/<%= product._id %>">
           <img class="productImage" src="/images/<%= product.image %>" alt="<%= product.name %>">
           <h3 class="productTitle"><%= product.name %></h3>
           <p class="productPrice">Rs. <%= product.price.toFixed(2) %></p>
-        </a>
+          </a>
+          <form method="post" action="/cart/add/<%= product._id %>">
+            <button class="cardAdd" type="submit" <%= product.stock > 0 ? "" : "disabled" %>>
+              <%= product.stock > 0 ? "ADD TO CART" : "OUT OF STOCK" %>
+            </button>
+          </form>
+        </article>
       <% } %>
     </section>
   <% } %>

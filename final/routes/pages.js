@@ -43,16 +43,19 @@ router.get("/products/:id", async function (req, res) {
     gallery,
     title: product.name + " | Field Notes",
     pageCss: "/css/productPageStyles.css",
-    pageScripts: ["/js/product.js"],
+    pageScripts: [],
   });
 });
 
 // Cart page settings.
-router.get("/cart", function (req, res) {
+router.get("/cart", async function (req, res) {
+  const cart = req.session.cart || [];
+  const products = await Product.find({ _id: { $in: cart.map(item => item.productId) } });
   res.render("cart", {
     title: "Your Cart | Field Notes",
     pageCss: "/css/cartStyles.css",
-    pageScripts: ["/js/cartPage.js", "/js/checkout.js"],
+    pageScripts: [],
+    cart, products,
   });
 });
 

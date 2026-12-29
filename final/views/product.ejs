@@ -12,9 +12,7 @@
     </section>
   <% } %>
 
-  <article id="productCard" data-product-id="<%= product.productId %>"
-    data-price="<%= product.price %>" data-stock="<%= product.stock %>"
-    data-image="<%= product.image %>">
+  <article id="productCard">
     <div id="productGallery">
       <% for (const image of gallery) { %>
         <img class="galleryImage" src="/images/<%= image %>" alt="<%= product.name %>">
@@ -36,14 +34,16 @@
         <p class="productPrice">Rs. <%= product.price.toFixed(2) %></p>
         <p id="stockStatus"><%= product.stock > 0 ? "In stock" : "Out of stock" %></p>
 
-        <div class="purchaseControls">
+        <form class="purchaseControls" method="post" action="/cart/add/<%= product._id %>">
+          <input type="hidden" name="from" value="product">
           <div class="quantityControl">
             <label for="quantityInput">QTY</label>
-            <input id="quantityInput" name="quantity" type="number" min="1" step="1" value="1">
+            <input id="quantityInput" name="qty" type="number" min="1" step="1" value="1" required>
           </div>
-          <button id="addToCartButton" type="button" disabled>ADD TO CART</button>
-        </div>
-        <p id="cartFeedback" role="status"></p>
+          <button id="addToCartButton" type="submit" <%= product.stock > 0 ? "" : "disabled" %>>
+            <%= product.stock > 0 ? "ADD TO CART" : "OUT OF STOCK" %>
+          </button>
+        </form>
       </section>
     </div>
 

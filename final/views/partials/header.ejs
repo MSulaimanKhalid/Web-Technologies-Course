@@ -271,7 +271,7 @@
         aria-live="polite"
         aria-atomic="true"
       >
-        0
+        <%= cartCount %>
       </span>
     </a>
 
@@ -295,3 +295,9 @@
   </header>
 
   <main>
+    <% for (const message of flash.success) { %>
+      <p class="cartNotice success" role="status"><%= message %></p>
+    <% } %>
+    <% for (const message of flash.error) { %>
+      <p class="cartNotice error" role="alert"><%= message %></p>
+    <% } %>
