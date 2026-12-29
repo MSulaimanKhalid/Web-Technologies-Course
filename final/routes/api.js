@@ -22,8 +22,14 @@ function requireLogin(req, res, next) {
 router.get("/products", async function (req, res) {
   try {
     const products = await Product.find({ isActive: true })
-      .select("productId title price category -_id")
-      .slice("images", 1);
+      .select("productId name price category image -_id")
+      .lean();
+
+    // Keep the original browser scripts working with the new fields.
+    for (const product of products) {
+      product.title = product.name;
+      product.images = [product.image];
+    }
 
     res.status(200).json(products);
   } catch (error) {
@@ -55,7 +61,12 @@ router.get("/products/:id", async function (req, res) {
       });
     }
 
-    res.status(200).json(product);
+    res.status(200).json({
+      ...product.toObject(),
+      title: product.name,
+      quantityAvailable: product.stock,
+      description: product.sections,
+    });
   } catch (error) {
     res.status(500).json({
       message: "Unable to retrieve product",
@@ -309,10 +320,10 @@ router.post("/orders", requireLogin, async function (req, res) {
             {
               productId: item.productId,
               isActive: true,
-              quantityAvailable: { $gte: item.quantity },
+              stock: { $gte: item.quantity },
             },
             {
-              $inc: { quantityAvailable: -item.quantity },
+              $inc: { stock: -item.quantity },
             },
             {
               session: dbSession,
@@ -333,7 +344,7 @@ router.post("/orders", requireLogin, async function (req, res) {
           // Store the product information at purchase time.
           orderItems.push({
             productId: product.productId,
-            title: product.title,
+            title: product.name,
             price: product.price,
             quantity: item.quantity,
           });

@@ -6,23 +6,31 @@ const products = require("./seedData/productsSeed.json");
 
 async function seedProducts() {
   try {
-    // Connect to MongoDB
     await mongoose.connect(process.env.MONGO_URI);
+    console.log("Connected to MongoDB");
 
-    console.log("MongoDB connected successfully");
+    // Protect the original Assignment 4 database.
+    if (mongoose.connection.name !== "fieldnotes_final") {
+      throw new Error("Set MONGO_URI to the fieldnotes_final database.");
+    }
 
-    // Wait for the unique productId index
-    await Product.init();
+    // P = (79 % 5) + 8 = 12
+    if (products.length !== 12) {
+      throw new Error("Exactly 12 products are required.");
+    }
 
-    // Insert all products into MongoDB
-    const insertedProducts = await Product.insertMany(products);
+    // Check the new data before removing any existing products.
+    for (const product of products) {
+      await new Product(product).validate();
+    }
 
-    console.log(`${insertedProducts.length} products inserted successfully`);
+    await Product.deleteMany({});
+    const inserted = await Product.insertMany(products);
+    console.log(inserted.length + " products inserted successfully");
   } catch (error) {
-    console.error("Error inserting products:", error.message);
+    console.error("Seeding failed:", error.message);
     process.exitCode = 1;
   } finally {
-    // Close the database connection
     await mongoose.disconnect();
   }
 }
