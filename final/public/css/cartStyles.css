@@ -81,53 +81,58 @@
   font-size: 1.25rem;
 }
 
-#checkoutForm {
+/* Task 5: Use the original checkout panel for the order summary. */
+#orderSummary {
   padding: clamp(16px, 3vw, 28px);
   background: #f7f5ef;
   border: 1px solid #dedbd2;
 }
 
-#checkoutForm h2 {
+#orderSummary h2 {
   font-size: 1.5rem;
+  margin-bottom: 20px;
 }
-#checkoutForm label {
-  display: block;
-  margin: 14px 0 4px;
+
+.summaryLine {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.shippingHint {
+  color: #963711;
   font-weight: 500;
 }
-#cartPage input,
-#cartPage textarea {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  padding: 10px;
-  font: inherit;
-  border: 1px solid var(--light-gray);
-  background: white;
-  border-radius: 2px;
-  scroll-margin-top: 12vh;
+
+.cartSummary {
+  margin: 0;
+  padding-bottom: 0;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-#checkoutForm small {
-  display: block;
-  color: #982c13;
-}
-#checkoutForm [aria-invalid="true"] {
-  border-color: #982c13;
-}
-#checkoutForm button {
-  margin-top: 20px;
-  width: 100%;
-  padding: 14px;
-  background: #2f2c2b;
-  color: white;
-  font-weight: 700;
+.itemInfo a {
+  color: inherit;
+  text-decoration: none;
 }
 
-#checkoutForm p {
-  margin: 12px 0 0;
-  font-size: 0.9rem;
+.itemInfo a:hover {
+  text-decoration: underline;
 }
+
+.itemImage {
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.itemQty, .subtotal {
+  margin: 0;
+}
+
+.subtotal {
+  text-align: right;
+}
+
 #cartPage :focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: 2px;

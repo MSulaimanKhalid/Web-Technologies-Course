@@ -1,13 +1,49 @@
 <%- include("partials/header") %>
+
 <section id="cartPage">
   <a href="/" class="backLink">← Continue shopping</a>
   <h1>Your cart</h1>
-  <% if (!products.length) { %>
-    <p>Your cart is empty</p>
-  <% } %>
-  <% for (const product of products) { %>
-    <% const item = cart.find(item => item.productId === product.id); %>
-    <p><%= product.name %> × <%= item.qty %></p>
+
+  <% if (items.length === 0) { %>
+    <p id="emptyCart">Your cart is empty</p>
+  <% } else { %>
+    <div id="cartContent">
+      <section id="cartItems" aria-label="Cart items">
+        <% for (const item of items) { %>
+          <article class="cartRow">
+            <img class="itemImage" src="/images/<%= item.product.image %>" alt="<%= item.product.name %>">
+
+            <div class="itemInfo">
+              <h2><a href="/products/<%= item.product.id %>"><%= item.product.name %></a></h2>
+              <p class="unitPrice">Rs. <%= item.product.price.toFixed(2) %> each</p>
+            </div>
+
+            <p class="itemQty">Qty: <%= item.qty %></p>
+            <p class="subtotal">Line total<br><strong>Rs. <%= item.lineTotal.toFixed(2) %></strong></p>
+          </article>
+        <% } %>
+      </section>
+
+      <section id="orderSummary">
+        <h2>Order summary</h2>
+        <p class="summaryLine">
+          <span>Subtotal</span>
+          <span>Rs. <%= subtotal.toFixed(2) %></span>
+        </p>
+        <p class="summaryLine">
+          <span>Shipping</span>
+          <strong><%= shipping === 0 ? "Free" : "Rs. " + shipping.toFixed(2) %></strong>
+        </p>
+        <% if (remaining > 0) { %>
+          <p class="shippingHint">Add Rs. <%= remaining.toFixed(2) %> more for free shipping</p>
+        <% } %>
+        <p class="cartSummary">
+          <span>Grand total</span>
+          <strong id="cartTotal">Rs. <%= grandTotal.toFixed(2) %></strong>
+        </p>
+      </section>
+    </div>
   <% } %>
 </section>
+
 <%- include("partials/footer") %>

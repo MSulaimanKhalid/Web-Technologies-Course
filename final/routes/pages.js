@@ -47,15 +47,39 @@ router.get("/products/:id", async function (req, res) {
   });
 });
 
-// Cart page settings.
+// Task 5: Read all cart products with one MongoDB query.
 router.get("/cart", async function (req, res) {
   const cart = req.session.cart || [];
-  const products = await Product.find({ _id: { $in: cart.map(item => item.productId) } });
+  const ids = cart.map(item => item.productId);
+  const products = await Product.find({ _id: { $in: ids } });
+
+  // Use current database prices and the quantities in the session.
+  const items = products.map(product => {
+    const item = cart.find(item => item.productId === product.id);
+    return {
+      product,
+      qty: item.qty,
+      lineTotal: Math.round(product.price * 100) * item.qty / 100,
+    };
+  });
+
+  // T = 79 x 100. Round monetary amounts to the nearest paisa.
+  const threshold = 7900;
+  const sum = items.reduce((total, item) => total + item.lineTotal, 0);
+  const subtotal = Math.round(sum * 100) / 100;
+  const shipping = items.length === 0 || subtotal >= threshold ? 0 : 200;
+  const remaining = Math.max(0, threshold - subtotal);
+  const grandTotal = subtotal + shipping;
+
   res.render("cart", {
     title: "Your Cart | Field Notes",
     pageCss: "/css/cartStyles.css",
     pageScripts: [],
-    cart, products,
+    items,
+    subtotal,
+    shipping,
+    remaining,
+    grandTotal,
   });
 });
 
