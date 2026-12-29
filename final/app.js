@@ -4,6 +4,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const session = require("express-session");
 const flash = require("connect-flash");
+const requestLogger = require("./middleware/requestLogger");
+const cartLocals = require("./middleware/cartLocals");
 const cartRoutes = require("./routes/cart");
 const User = require("./models/User");
 
@@ -15,7 +17,10 @@ const port = process.env.PORT || 3000;
 
 app.set("view engine", "ejs");
 
-// Parse incoming JSON request bodies.
+// Log all requests, including static files and errors.
+app.use(requestLogger);
+
+// Parse JSON and form submissions.
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
@@ -43,18 +48,7 @@ app.use(flash());
 // Supply safe defaults even if an error occurs before a page loads.
 app.locals.cartCount = 0;
 app.locals.flash = { success: [], error: [] };
-app.use(function (req, res, next) {
-  if (req.method === "GET" && !req.path.startsWith("/api/")) {
-    const cart = req.session.cart || [];
-    res.locals.cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
-    res.locals.flash = {
-      success: req.flash("success"),
-      error: req.flash("error"),
-    };
-  }
-  res.locals.currentUser = req.session.user || null;
-  next();
-});
+app.use(cartLocals);
 
 // Keep page routes and API routes separate.
 app.use("/cart", cartRoutes);
