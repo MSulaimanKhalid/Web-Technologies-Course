@@ -2,15 +2,15 @@
 
 <!-- Home page content. -->
 
-<section id="featuredItems"></section>
-
-<template id="featuredProductTemplate">
-  <article class="featuredCard">
-    <h2 class="featuredTitle"></h2>
-    <p class="featuredDescription"></p>
-    <button class="featuredButton" type="button"></button>
-  </article>
-</template>
+<section id="featuredItems">
+  <% for (const item of featured) { %>
+    <article class="featuredCard" style="background-image: url('/images/<%= item.backgroundImage %>')">
+      <h2 class="featuredTitle"><%= item.title %></h2>
+      <p class="featuredDescription"><%= item.description %></p>
+      <button class="featuredButton" type="button"><%= item.buttonLabel %></button>
+    </article>
+  <% } %>
+</section>
 
 <div id="productCatalog">
   <!-- CSS-only category menu toggle. -->
@@ -254,15 +254,19 @@
 
   <p id="noProductsMessage" role="status" hidden>No products found</p>
 
-  <section id="productsList" aria-label="Products"></section>
+  <% if (products.length === 0) { %>
+    <p class="text-center">No products available</p>
+  <% } else { %>
+    <section id="productsList" aria-label="Products">
+      <% for (const product of products) { %>
+        <a class="productCard" href="/products/<%= product._id %>" data-category="<%= product.category %>">
+          <img class="productImage" src="/images/<%= product.image %>" alt="<%= product.name %>">
+          <h3 class="productTitle"><%= product.name %></h3>
+          <p class="productPrice">Rs. <%= product.price.toFixed(2) %></p>
+        </a>
+      <% } %>
+    </section>
+  <% } %>
 </div>
-
-<template id="productCardTemplate">
-  <a class="productCard">
-    <img class="productImage" alt="" />
-    <h3 class="productTitle"></h3>
-    <p class="productPrice"></p>
-  </a>
-</template>
 
 <%- include("partials/footer") %>

@@ -48,7 +48,28 @@ app.use("/api", apiRoutes);
 
 // Handle unknown routes.
 app.use(function (req, res) {
-  res.status(404).send("Page not found");
+  res.status(404).render("error", {
+    status: 404,
+    message: "Page not found",
+    title: "Page not found | Field Notes",
+    pageCss: "/css/error.css",
+    pageScripts: [],
+  });
+});
+
+// Register the four-parameter error handler last.
+app.use(function (error, req, res, next) {
+  console.error(error);
+  if (res.headersSent) return next(error);
+
+  res.status(500).render("error", {
+    currentUser: res.locals.currentUser || null,
+    status: 500,
+    message: "Something went wrong",
+    title: "Server error | Field Notes",
+    pageCss: "/css/error.css",
+    pageScripts: [],
+  });
 });
 
 // Connect to MongoDB and start the Express server.
