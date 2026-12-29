@@ -53,6 +53,19 @@ router.get("/cart", async function (req, res) {
   const ids = cart.map(item => item.productId);
   const products = await Product.find({ _id: { $in: ids } });
 
+  // Task 6: Reuse the same query to find deleted products.
+  if (products.length < cart.length) {
+    const available = cart.filter(item =>
+      products.some(product => product.id === item.productId)
+    );
+    req.session.cart = available;
+    res.locals.cartCount = available.reduce((sum, item) => sum + item.qty, 0);
+
+    // The header middleware already ran, so read this message now.
+    req.flash("error", "Deleted products were removed from your cart.");
+    res.locals.flash.error.push(...req.flash("error"));
+  }
+
   // Use current database prices and the quantities in the session.
   const items = products.map(product => {
     const item = cart.find(item => item.productId === product.id);

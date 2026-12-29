@@ -150,3 +150,27 @@
     gap: 48px;
   }
 }
+
+/* Task 6: Cart controls */
+.itemQty input {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--light-gray);
+  text-align: center;
+}
+
+.itemQty button {
+  width: 100%;
+  padding: 8px 4px;
+}
+
+.updateItem, .clearCart {
+  background: #2f2c2b;
+  color: white;
+  font-weight: 700;
+}
+
+.updateItem { margin-top: 6px; }
+.clearCart { padding: 10px 20px; }
+.removeItem { background: transparent; }
+.subtotal { overflow-wrap: anywhere; }

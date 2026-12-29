@@ -56,4 +56,57 @@ router.post("/add/:id", async function (req, res) {
   res.redirect(303, back);
 });
 
+// Task 6: Remove one row from this session only.
+function removeItem(req, res) {
+  const cart = req.session.cart || [];
+  req.session.cart = cart.filter(item => item.productId !== req.params.id);
+
+  if (req.session.cart.length < cart.length) {
+    req.flash("success", "Item removed from cart.");
+  }
+  res.redirect(303, "/cart");
+}
+
+router.post("/remove/:id", removeItem);
+
+router.post("/update/:id", async function (req, res) {
+  const cart = req.session.cart || [];
+  const item = cart.find(item => item.productId === req.params.id);
+
+  if (!item) {
+    req.flash("error", "Item not found in cart.");
+    return res.redirect(303, "/cart");
+  }
+
+  const value = req.body?.qty;
+  const qty = Number(value);
+  if (typeof value !== "string" || !value.trim() || !Number.isSafeInteger(qty)) {
+    req.flash("error", "Enter a whole number.");
+    return res.redirect(303, "/cart");
+  }
+
+  if (qty <= 0) return removeItem(req, res);
+
+  const product = await Product.findById(item.productId);
+  // GET /cart removes deleted products and displays the warning.
+  if (!product) return res.redirect(303, "/cart");
+
+  const limit = Math.min(maxQuantity, product.stock);
+  if (qty > limit) {
+    req.flash("error", `Maximum quantity for ${product.name}: ${limit}.`);
+    return res.redirect(303, "/cart");
+  }
+
+  // An update replaces the old quantity instead of adding to it.
+  item.qty = qty;
+  req.flash("success", "Cart updated.");
+  res.redirect(303, "/cart");
+});
+
+router.post("/clear", function (req, res) {
+  req.session.cart = [];
+  req.flash("success", "Cart cleared.");
+  res.redirect(303, "/cart");
+});
+
 module.exports = router;
