@@ -1,0 +1,438 @@
+[
+  {
+    "productId": 1,
+    "title": "HUNTER’S MOON",
+    "category": "notebooks",
+    "edition": "Fall 2026 • FNC-72",
+    "slogan": "One book for words, one for drawings",
+    "packSize": 2,
+    "paper": {
+      "size": "4.75x7.5",
+      "type": "ruled",
+      "pageCount": 48
+    },
+    "price": 8000,
+    "quantityAvailable": 50,
+    "coverImage": "hunters-moon-cover.webp",
+    "images": [
+      "product-hunters-moon.png",
+      "hunters-moon-gallery.webp"
+    ],
+    "description": [
+      {
+        "heading": "A pair for autumn",
+        "text": "The first full moon after the harvest gives this pair its name. One book has pale ochre lines for a journal, while the other leaves the page open for sketches. Both offer a little more room than a pocket memo book."
+      },
+      {
+        "heading": "Layers of ink",
+        "text": "Artist Laura Weiler built the cover scenes by pressing fragments of imagery, paint and ink onto paper with a gel plate. Look for the way a dark roofline stands out against the swirls of light above it.",
+        "image": "hunters-moon-detail.webp"
+      }
+    ],
+    "specifications": [
+      "Two books: one ruled and one plain",
+      "48 warm white pages per book",
+      "Three black staples per binding",
+      "4.75 × 7.5 inches per book"
+    ],
+    "isActive": true
+  },
+  {
+    "productId": 2,
+    "title": "ORIGINAL KRAFT",
+    "category": "notebooks",
+    "edition": "Original Kraft",
+    "slogan": "A grid in a brown paper cover",
+    "packSize": 3,
+    "paper": {
+      "size": "3.5x5.5",
+      "type": "graph",
+      "pageCount": 48
+    },
+    "price": 1295,
+    "quantityAvailable": 85,
+    "coverImage": "original-kraft-cover.webp",
+    "images": [
+      "product-original-kraft.png",
+      "original-kraft-gallery.webp"
+    ],
+    "description": [
+      {
+        "heading": "From a holiday gift",
+        "text": "Aaron Draplin made small notebooks by hand for friends before Field Notes became a company. The first commercial pack followed the same idea: three simple kraft covers wrapped around graph paper."
+      },
+      {
+        "heading": "Inside the graph edition",
+        "text": "Three staples hold each book together along its spine. The fine squares make it easy to sketch a floor plan at breakfast and use the same page for a shopping list on the way out.",
+        "image": "original-kraft-detail.webp"
+      }
+    ],
+    "specifications": [
+      "Three kraft memo books",
+      "Graph paper, 48 pages per book",
+      "3.5 × 5.5 inches",
+      "Three-staple saddle stitching"
+    ],
+    "isActive": true
+  },
+  {
+    "productId": 3,
+    "title": "NATIONAL PARKS",
+    "category": "notebooks",
+    "edition": "National Parks Series",
+    "slogan": "Park posters in your pocket",
+    "packSize": 3,
+    "paper": {
+      "size": "3.5x5.5",
+      "type": "graph",
+      "pageCount": 48
+    },
+    "price": 1495,
+    "quantityAvailable": 42,
+    "coverImage": "national-parks-cover.webp",
+    "images": [
+      "product-national-parks.png",
+      "national-parks-gallery.webp"
+    ],
+    "description": [
+      {
+        "heading": "A landscape on each cover",
+        "text": "The artists of the Fifty-Nine Parks print series brought the scale of a park poster down to a pocket notebook. Across the full collection, six packs feature eighteen different parks."
+      },
+      {
+        "heading": "A trail record",
+        "text": "Each three-pack gives you three illustrated covers and a graph grid inside. Mark the start of a trail, sketch a junction or keep track of the distance between stops.",
+        "image": "national-parks-detail.webp"
+      }
+    ],
+    "specifications": [
+      "Three illustrated memo books",
+      "48 graph pages in each",
+      "3.5 × 5.5 inches",
+      "Artwork from the Fifty-Nine Parks collaboration"
+    ],
+    "isActive": true
+  },
+  {
+    "productId": 4,
+    "title": "EXPLORE AMERICA",
+    "category": "notebooks",
+    "edition": "Explore America",
+    "slogan": "From coastal roads to mountain trails",
+    "packSize": 3,
+    "paper": {
+      "size": "3.5x5.5",
+      "type": "dot-graph",
+      "pageCount": 48
+    },
+    "price": 1495,
+    "quantityAvailable": 38,
+    "coverImage": "explore-america-cover.webp",
+    "images": [
+      "product-explore-america.png",
+      "explore-america-gallery.webp"
+    ],
+    "description": [
+      {
+        "heading": "Beyond the park gates",
+        "text": "This series takes the landscape illustrations beyond national parks. Its first two sets follow Northern California and the three long-distance trails known together as the Triple Crown of Hiking."
+      },
+      {
+        "heading": "A view of Big Sur",
+        "text": "The coastal illustration sets the sweep of a bridge against the Pacific. Inside, a quiet pattern of dots leaves room to plot a route and write a few lines about the stops along it.",
+        "image": "explore-america-detail.webp"
+      }
+    ],
+    "specifications": [
+      "Three pocket memo books",
+      "Dot-graph interiors",
+      "48 pages each",
+      "3.5 × 5.5 inches"
+    ],
+    "isActive": true
+  },
+  {
+    "productId": 5,
+    "title": "BIRDS AND TREES OF NORTH AMERICA",
+    "category": "notebooks",
+    "edition": "Fall 2024 • FNC-64",
+    "slogan": "A field guide on the cover",
+    "packSize": 3,
+    "paper": {
+      "size": "3.5x5.5",
+      "type": "ruled",
+      "pageCount": 48
+    },
+    "price": 1495,
+    "quantityAvailable": 32,
+    "coverImage": "birds-and-trees-cover.webp",
+    "images": [
+      "product-birds-and-trees.png",
+      "birds-and-trees-gallery.webp"
+    ],
+    "description": [
+      {
+        "heading": "Rex Brasher’s birds",
+        "text": "Naturalist and painter Rex Brasher portrayed birds among the plants they live in. Field Notes selected nine illustrations for three sets of memo books, so a branch or a leaf is as much a part of each portrait as the bird itself."
+      },
+      {
+        "heading": "Feathers on textured paper",
+        "text": "The felt-like cover stock gives the printed feathers a soft grain. Inside, ruled pages leave space for dates, locations and the small details that distinguish one sighting from another.",
+        "image": "birds-and-trees-detail.webp"
+      }
+    ],
+    "specifications": [
+      "Three illustrated books per pack",
+      "Ruled paper",
+      "3.5 × 5.5 inches",
+      "Textured covers featuring Rex Brasher’s artwork"
+    ],
+    "isActive": true
+  },
+  {
+    "productId": 6,
+    "title": "PALETAS",
+    "category": "notebooks",
+    "edition": "Summer 2026 • FNC-71",
+    "slogan": "A summer palette from the paletería",
+    "packSize": 3,
+    "paper": {
+      "size": "3.5x5.5",
+      "type": "dot-graph",
+      "pageCount": 48
+    },
+    "price": 1495,
+    "quantityAvailable": 46,
+    "coverImage": "paletas-cover.webp",
+    "images": [
+      "product-paletas.png",
+      "paletas-gallery.webp"
+    ],
+    "description": [
+      {
+        "heading": "From Tocumbo to Chicago",
+        "text": "This summer series takes its colours from Mexican ice pops. The story follows the paleta makers of Tocumbo, Michoacán, and the family shops that carried their craft to cities including Chicago."
+      },
+      {
+        "heading": "A flavour for each book",
+        "text": "The blue cover takes its cue from chicle, or bubble gum. In the first pack it sits beside watermelon red and cream-cheese white. The covers read Notas de Campo, with a dot grid waiting inside.",
+        "image": "paletas-detail.webp"
+      }
+    ],
+    "specifications": [
+      "Three books per pack",
+      "48 dot-grid pages per book",
+      "3.5 × 5.5 inches",
+      "Spanish cover lettering"
+    ],
+    "isActive": true
+  },
+  {
+    "productId": 7,
+    "title": "1943",
+    "category": "notebooks",
+    "edition": "Winter 2025 • FNC-69",
+    "slogan": "Turn the book, change the page",
+    "packSize": 3,
+    "paper": {
+      "size": "5.5x3.5",
+      "type": "graph",
+      "pageCount": 48
+    },
+    "price": 1495,
+    "quantityAvailable": 24,
+    "coverImage": "1943-cover.webp",
+    "images": [
+      "product-1943.png",
+      "1943-gallery.webp"
+    ],
+    "description": [
+      {
+        "heading": "A wartime paperback format",
+        "text": "In 1943 American publishers began producing small horizontal books for troops overseas. The vivid covers and unusual proportions of those Armed Services Editions inspired this set of memo books."
+      },
+      {
+        "heading": "Two ways to open it",
+        "text": "Two staples on the short edge let you flip the pages up like a reporter’s pad. Turn the book sideways and the same binding opens into a wide spread for a landscape sketch.",
+        "image": "1943-detail.webp"
+      }
+    ],
+    "specifications": [
+      "Three memo books",
+      "5.5 × 3.5 inches in landscape orientation",
+      "48 graph pages each",
+      "Two staples along the short edge"
+    ],
+    "isActive": true
+  },
+  {
+    "productId": 8,
+    "title": "EXPEDITION",
+    "category": "notebooks",
+    "edition": "Expedition • FNC-17",
+    "slogan": "A bright cover for rough weather",
+    "packSize": 3,
+    "paper": {
+      "size": "3.5x5.5",
+      "type": "dot-graph",
+      "pageCount": 48
+    },
+    "price": 1495,
+    "quantityAvailable": 61,
+    "coverImage": "expedition-cover.webp",
+    "images": [
+      "product-expedition.png",
+      "expedition-gallery.webp"
+    ],
+    "description": [
+      {
+        "heading": "Built for the rain",
+        "text": "Instead of wood-pulp paper, Expedition uses Yupo, a synthetic sheet made from polypropylene. Water beads on the surface and the pages resist tearing. A pencil or ballpoint is a practical match for the smooth stock."
+      },
+      {
+        "heading": "Orange against the ice",
+        "text": "The vivid orange front makes the book easy to spot in a pack. A dark back and a varnished Antarctic map complete the cover, while pale grey dots guide notes and diagrams inside.",
+        "image": "expedition-detail.webp"
+      }
+    ],
+    "specifications": [
+      "Three weather-resistant memo books",
+      "48 synthetic dot-grid pages each",
+      "3.5 × 5.5 inches",
+      "Orange front and black back"
+    ],
+    "isActive": true
+  },
+  {
+    "productId": 9,
+    "title": "STARTER KIT",
+    "category": "kits",
+    "edition": "Starter Kit",
+    "slogan": "Try three paper styles and a desk pad",
+    "packSize": 1,
+    "price": 2495,
+    "quantityAvailable": 28,
+    "coverImage": "starter-kit-cover.webp",
+    "images": [
+      "product-starter-kit.png",
+      "starter-kit-gallery.webp"
+    ],
+    "description": [
+      {
+        "heading": "Start with the Steno",
+        "text": "The large pad opens over a double-wire binding at the top. Its 80 pages have a central divider for taking notes in two columns, with room for a question on one side and an answer on the other."
+      },
+      {
+        "heading": "Take a smaller book along",
+        "text": "The Kraft pack includes a graph book, a ruled book and a plain one. A pencil, a black retractable pen and an elastic band round out the kit.",
+        "image": "starter-kit-detail.webp"
+      }
+    ],
+    "specifications": [
+      "One 6 × 9 inch Steno pad",
+      "Three 48-page Kraft memo books",
+      "One No. 2 pencil and one black Clic pen",
+      "One rubber band"
+    ],
+    "isActive": true
+  },
+  {
+    "productId": 10,
+    "title": "DESK KIT",
+    "category": "kits",
+    "edition": "Desk Kit",
+    "slogan": "A planner and two sizes of Pitch Black books",
+    "packSize": 1,
+    "price": 1795,
+    "quantityAvailable": 19,
+    "coverImage": "desk-kit-cover.webp",
+    "images": [
+      "product-desk-kit.png",
+      "desk-kit-gallery.webp"
+    ],
+    "description": [
+      {
+        "heading": "A place for the week",
+        "text": "Start with the 56-week planner for appointments and deadlines. The two larger Pitch Black packs give you a separate place for meeting notes and diagrams, with ruled and dotted pages to choose from."
+      },
+      {
+        "heading": "From desk to pocket",
+        "text": "The smaller memo books come in the same two paper styles. Slip one into the leather cover for a day away from the desk and keep the other books ready for the next project.",
+        "image": "desk-kit-detail.webp"
+      }
+    ],
+    "specifications": [
+      "One 56-week planner",
+      "Two Pitch Black notebook pairs, ruled and dot-grid",
+      "Two Pitch Black memo book three-packs, ruled and dot-grid",
+      "One Daily Carry leather cover"
+    ],
+    "isActive": true
+  },
+  {
+    "productId": 11,
+    "title": "SPACE PEN",
+    "category": "pens",
+    "edition": "Fisher Space Pen",
+    "slogan": "Pocket length, full-size grip",
+    "packSize": 1,
+    "price": 3995,
+    "quantityAvailable": 33,
+    "coverImage": "space-pen-cover.webp",
+    "images": [
+      "product-space-pen.png",
+      "space-pen-gallery.webp"
+    ],
+    "description": [
+      {
+        "heading": "A cap that extends the barrel",
+        "text": "The Fisher bullet pen measures less than four inches when closed. Put the cap on the back and it becomes a full-length pen with enough barrel to rest comfortably against your hand."
+      },
+      {
+        "heading": "Ink under pressure",
+        "text": "A sealed cartridge feeds ink to a tungsten carbide ball without relying on gravity. It can write with the point facing upwards, a useful feature when you are holding a notebook against a wall.",
+        "image": "space-pen-detail.webp"
+      }
+    ],
+    "specifications": [
+      "One Fisher bullet pen",
+      "Pressurised ink cartridge",
+      "Tungsten carbide ballpoint",
+      "Shown in matte black"
+    ],
+    "isActive": true
+  },
+  {
+    "productId": 12,
+    "title": "NO. 2 WOODGRAIN PENCIL 6-PACK",
+    "category": "pencils",
+    "edition": "Writing Instruments",
+    "slogan": "Six pencils with the grain showing",
+    "packSize": 6,
+    "price": 995,
+    "quantityAvailable": 72,
+    "coverImage": "woodgrain-pencils-cover.webp",
+    "images": [
+      "product-woodgrain-pencils.png",
+      "woodgrain-pencils-gallery.webp"
+    ],
+    "description": [
+      {
+        "heading": "Wood beneath the gloss",
+        "text": "A clear glossy finish lets the grain of the renewable wood casing show through. Each pencil surrounds a No. 2 graphite core, ready for a fine point or a broader stroke of shading."
+      },
+      {
+        "heading": "At the eraser end",
+        "text": "An aluminium ferrule holds a white eraser at the end of each pencil. The six-pack leaves enough to keep one at your desk, one in a bag and a few near the sharpener.",
+        "image": "woodgrain-pencils-detail.webp"
+      }
+    ],
+    "specifications": [
+      "Six No. 2 graphite pencils",
+      "Gloss-finished wood barrels",
+      "Recyclable aluminium ferrules",
+      "White erasers"
+    ],
+    "isActive": true
+  }
+]

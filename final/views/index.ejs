@@ -1,0 +1,264 @@
+<!-- Home page content only. The master supplies <main>. -->
+
+<section id="featuredItems"></section>
+
+<template id="featuredProductTemplate">
+  <article class="featuredCard">
+    <h2 class="featuredTitle"></h2>
+    <p class="featuredDescription"></p>
+    <button class="featuredButton" type="button"></button>
+  </article>
+</template>
+
+<div id="productCatalog">
+  <!-- CSS-only category menu toggle. -->
+  <input
+    type="checkbox"
+    id="categoryMenuToggle"
+    class="category-control"
+    aria-label="Show category filters"
+    aria-controls="categoryMenu"
+  />
+
+  <!-- These inputs must remain siblings of productsList. -->
+  <input
+    type="radio"
+    id="category-all"
+    class="category-control category-radio"
+    name="product-category"
+    value="all"
+    aria-label="All"
+    aria-controls="productsList"
+    checked
+  />
+
+  <input
+    type="radio"
+    id="category-notebooks"
+    class="category-control category-radio"
+    name="product-category"
+    value="notebooks"
+    aria-label="Notebooks"
+    aria-controls="productsList"
+  />
+
+  <input
+    type="radio"
+    id="category-kits"
+    class="category-control category-radio"
+    name="product-category"
+    value="kits"
+    aria-label="Kits"
+    aria-controls="productsList"
+  />
+
+  <input
+    type="radio"
+    id="category-pens"
+    class="category-control category-radio"
+    name="product-category"
+    value="pens"
+    aria-label="Pens"
+    aria-controls="productsList"
+  />
+
+  <input
+    type="radio"
+    id="category-pencils"
+    class="category-control category-radio"
+    name="product-category"
+    value="pencils"
+    aria-label="Pencils"
+    aria-controls="productsList"
+  />
+
+  <section id="filtersBar">
+    <div id="searchInputDiv">
+      <input
+        type="text"
+        id="searchInput"
+        aria-label="Search products by name"
+        placeholder="search for a product..."
+      />
+
+      <button id="searchButton" type="button">
+        <img src="/images/search.svg" alt="Search" />
+      </button>
+    </div>
+
+    <button
+      id="productsFilter"
+      type="button"
+      class="form-control combobox-toggle"
+      data-bs-toggle="combobox"
+      data-bs-placeholder="Products"
+    >
+      <span>Products</span>
+      <span class="combobox-value" hidden></span>
+      <svg
+        class="combobox-caret"
+        width="10"
+        height="16"
+        viewBox="0 0 10 16"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M1 6 L5 10 L9 6" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </button>
+
+    <div id="productsSelectList" class="menu">
+      <button class="menu-item" type="button" data-bs-value="all-products">
+        ALL PRODUCTS
+      </button>
+      <button class="menu-item" type="button" data-bs-value="seasonal-editions">
+        SEASONAL EDITIONS
+      </button>
+      <button class="menu-item" type="button" data-bs-value="memo-books">
+        MEMO BOOKS
+      </button>
+      <button class="menu-item" type="button" data-bs-value="pens-and-pencils">
+        PENS AND PENCILS
+      </button>
+      <button
+        class="menu-item"
+        type="button"
+        data-bs-value="planners-and-calendars"
+      >
+        PLANNERS AND CALENDARS
+      </button>
+      <button class="menu-item" type="button" data-bs-value="leather-covers">
+        LEATHER COVERS
+      </button>
+      <button class="menu-item" type="button" data-bs-value="press-sheets">
+        PRESS SHEETS
+      </button>
+      <button class="menu-item" type="button" data-bs-value="kits">KITS</button>
+    </div>
+
+    <button
+      id="paperStylesFilter"
+      type="button"
+      class="form-control combobox-toggle"
+      data-bs-toggle="combobox"
+      data-bs-placeholder="Paper Styles"
+    >
+      <span>Paper Styles</span>
+      <span class="combobox-value" hidden></span>
+      <svg
+        class="combobox-caret"
+        width="10"
+        height="16"
+        viewBox="0 0 10 16"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M1 6 L5 10 L9 6" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </button>
+
+    <div id="paperStyleList" class="menu">
+      <button class="menu-item" type="button" data-bs-value="all-paper-styles">
+        ALL PAPER STYLES
+      </button>
+      <button class="menu-item" type="button" data-bs-value="graph">
+        GRAPH
+      </button>
+      <button class="menu-item" type="button" data-bs-value="ruled">
+        RULED
+      </button>
+      <button class="menu-item" type="button" data-bs-value="plain">
+        PLAIN
+      </button>
+      <button class="menu-item" type="button" data-bs-value="dot-graph">
+        DOT-GRAPH
+      </button>
+      <button class="menu-item" type="button" data-bs-value="ledger">
+        LEDGER
+      </button>
+      <button class="menu-item" type="button" data-bs-value="checklist">
+        CHECKLIST
+      </button>
+      <button class="menu-item" type="button" data-bs-value="planner">
+        PLANNER
+      </button>
+    </div>
+
+    <button
+      id="paperSizesFilter"
+      type="button"
+      class="form-control combobox-toggle"
+      data-bs-toggle="combobox"
+      data-bs-placeholder="Paper Sizes"
+    >
+      <span>Paper Sizes</span>
+      <span class="combobox-value" hidden></span>
+      <svg
+        class="combobox-caret"
+        width="10"
+        height="16"
+        viewBox="0 0 10 16"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M1 6 L5 10 L9 6" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </button>
+
+    <div id="paperSizeList" class="menu">
+      <button class="menu-item" type="button" data-bs-value="all-sizes">
+        ALL SIZES
+      </button>
+      <button class="menu-item" type="button" data-bs-value="3.5x5.5">
+        3.5×5.5" (89×140 mm)
+      </button>
+      <button class="menu-item" type="button" data-bs-value="3.75x8">
+        3.75×8" (95×203 mm)
+      </button>
+      <button class="menu-item" type="button" data-bs-value="4.25x6.5">
+        4.25×6.5" (108×165 mm)
+      </button>
+      <button class="menu-item" type="button" data-bs-value="4.75x7.5">
+        4.75×7.5" (120×190 mm)
+      </button>
+      <button class="menu-item" type="button" data-bs-value="6x8">
+        6×8" (152×203 mm)
+      </button>
+      <button class="menu-item" type="button" data-bs-value="6x9">
+        6×9" (152×228 mm)
+      </button>
+    </div>
+
+    <div class="categoryDropdown">
+      <label id="categoryFilter" for="categoryMenuToggle">
+        Category Filter
+        <span class="categoryCaret" aria-hidden="true">▾</span>
+      </label>
+
+      <div id="categoryMenu">
+        <p class="categoryMenuTitle">Choose a category</p>
+        <label class="categoryOption" for="category-all">All</label>
+        <label class="categoryOption" for="category-notebooks">Notebooks</label>
+        <label class="categoryOption" for="category-kits">Kits</label>
+        <label class="categoryOption" for="category-pens">Pens</label>
+        <label class="categoryOption" for="category-pencils">Pencils</label>
+      </div>
+    </div>
+  </section>
+
+  <div id="sortBar">
+    <button id="sortPriceButton" type="button">Sort by price</button>
+  </div>
+
+  <p id="noProductsMessage" role="status" hidden>No products found</p>
+
+  <section id="productsList" aria-label="Products"></section>
+</div>
+
+<template id="productCardTemplate">
+  <a class="productCard">
+    <img class="productImage" alt="" />
+    <h3 class="productTitle"></h3>
+    <p class="productPrice"></p>
+  </a>
+</template>
