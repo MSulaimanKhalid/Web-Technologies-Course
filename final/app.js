@@ -1,0 +1,77 @@
+require("dotenv").config();
+
+const express = require("express");
+const mongoose = require("mongoose");
+const session = require("express-session");
+const User = require("./models/User");
+
+const pageRoutes = require("./routes/pages");
+const apiRoutes = require("./routes/api");
+
+const app = express();
+const port = process.env.PORT || 3000;
+
+app.set("view engine", "ejs");
+
+// Parse incoming JSON request bodies.
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+
+// Files inside public are accessible through their browser URLs.
+app.use(express.static("public"));
+
+// Configure session-based authentication.
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+
+    cookie: {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+      maxAge: 30 * 60 * 1000,
+    },
+  }),
+);
+
+// Make the logged-in user available to all EJS pages.
+app.use(function (req, res, next) {
+  res.locals.currentUser = req.session.user || null;
+  next();
+});
+
+// Keep page routes and API routes separate.
+app.use("/", pageRoutes);
+app.use("/api", apiRoutes);
+
+// Handle unknown routes.
+app.use(function (req, res) {
+  res.status(404).send("Page not found");
+});
+
+// Connect to MongoDB and start the Express server.
+async function startServer() {
+  try {
+    if (!process.env.SESSION_SECRET) {
+      throw new Error("SESSION_SECRET is missing from .env");
+    }
+
+    await mongoose.connect(process.env.MONGO_URI);
+
+    console.log("Connected to MongoDB");
+
+    // Ensure the unique email index is ready.
+    await User.init();
+
+    app.listen(port, function () {
+      console.log(`Server running at http://localhost:${port}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error.message);
+    process.exit(1);
+  }
+}
+
+startServer();

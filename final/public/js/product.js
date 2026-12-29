@@ -4,9 +4,8 @@ async function loadProduct() {
   const content = document.getElementById("productContent");
 
   try {
-    // Extract product ID from URL
-    const params = new URLSearchParams(window.location.search);
-    const productId = params.get("id");
+    // Read the route parameter passed to the EJS view.
+    const productId = content.dataset.productId;
 
     if (!productId) {
       throw new Error("Product ID is missing.");

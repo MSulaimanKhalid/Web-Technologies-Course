@@ -1,7 +1,9 @@
+<%- include("partials/header") %>
+
 <!-- Loading and error messages -->
 <p id="productStatus" role="status">Loading product...</p>
 
-<div id="productContent" hidden>
+<div id="productContent" data-product-id="<%= productId %>" hidden>
   <!-- Cover image section -->
   <section id="coverImage">
     <img id="coverPhoto" alt="" />
@@ -94,3 +96,5 @@
 <template id="specificationTemplate">
   <li></li>
 </template>
+
+<%- include("partials/footer") %>

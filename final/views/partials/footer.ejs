@@ -1,0 +1,127 @@
+  </main>
+
+  <!-- Shared footer. -->
+  <footer>
+
+    <section id="logoSection">
+
+      <a id="footerLogo" href="/">
+        <img
+          src="/images/field-notes-logo.svg"
+          alt="Field Notes home"
+        >
+      </a>
+
+      <p>
+        "I'm not writing it down to remember it later,
+        I'm writing it down to remember it now."
+      </p>
+
+    </section>
+
+    <section id="linksSection">
+
+      <section id="navSection">
+
+        <div id="navSectionDiv1">
+          <ul>
+            <li><a href="/">PRODUCTS</a></li>
+            <li><a>LIMITED EDITIONS</a></li>
+            <li><a>DISPATCHES</a></li>
+            <li><a>OUR STORY</a></li>
+          </ul>
+        </div>
+
+        <div id="navSectionDiv2">
+          <ul>
+            <li><a>FILMS</a></li>
+            <li><a>RETAIL LOCATIONS</a></li>
+            <li><a>CUSTOMIZATION</a></li>
+            <li><a>WHOLESALE</a></li>
+          </ul>
+        </div>
+
+        <div id="navSectionDiv3">
+          <ul>
+            <li><a>AFFILIATES</a></li>
+            <li><a>FAQ</a></li>
+            <li><a>CONTACT</a></li>
+          </ul>
+        </div>
+
+      </section>
+
+      <section id="shopCategoriesSection">
+
+        <p>SHOP</p>
+
+        <div id="shopCategoriesSectionDiv1">
+          <ul>
+            <li><a href="/">FULL PRODUCT LINE</a></li>
+            <li><a>COVERS &amp; STORAGE</a></li>
+          </ul>
+        </div>
+
+        <div id="shopCategoriesSectionDiv2">
+          <ul>
+            <li><a>MEMO BOOKS</a></li>
+            <li><a>PLANNERS</a></li>
+          </ul>
+        </div>
+
+        <div id="shopCategoriesSectionDiv3">
+          <ul>
+            <li><a>PENS &amp; PENCILS</a></li>
+            <li><a>PRESS SHEETS</a></li>
+          </ul>
+        </div>
+
+      </section>
+
+    </section>
+
+    <section id="newsletterSection">
+
+      <p>THE LIST</p>
+
+      <p>
+        Email list subscribers get early notice on offers and new releases,
+        including Quarterly Editions.
+      </p>
+
+      <input
+        type="email"
+        id="newsletterInput1"
+        placeholder="Your Email Address"
+        aria-label="Newsletter email address"
+      >
+
+      <button id="newsletterEnrollmentButton1" type="button">
+        <img src="/images/arrow-right.svg" alt="Subscribe">
+      </button>
+
+    </section>
+
+  </footer>
+
+  <!-- Bootstrap is required on both pages for drawers and comboboxes. -->
+  <script
+    type="module"
+    src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- All pages share the same cart count. -->
+  <script src="/js/cart.js" defer></script>
+
+  <!-- Shared login, signup and logout functionality. -->
+  <script src="/js/auth.js" defer></script>
+
+  <!-- Load only the scripts supplied by this page's route. -->
+  <% for (const script of pageScripts) { %>
+    <script src="<%= script %>" defer></script>
+  <% } %>
+
+</body>
+</html>

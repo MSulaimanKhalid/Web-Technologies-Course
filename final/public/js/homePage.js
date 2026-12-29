@@ -54,7 +54,7 @@ async function loadProducts() {
       card.dataset.category = product.category;
 
       // Navigate to the corresponding product page
-      card.href = `/product?id=${product.productId}`;
+      card.href = `/products/${product.productId}`;
 
       // Use the first image from the images array
       const image = clone.querySelector(".productImage");
